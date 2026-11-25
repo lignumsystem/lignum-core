@@ -52,15 +52,20 @@ Query *notes* or *info* for quick package details, for example:
 
 Each major macOS release requires new macOS-specific MacPorts version and updated packages.
 Fortunately, existing installed ports remain functional and usable during this transition,
-allowing this migration to be made at a more convenient or appropriate time. Indeed, waiting
-allows some time for package compatibility updates.
+allowing this migration to be made at a more convenient or appropriate time. Delaying major update
+allows time for package compatibility updates.
 
 To remove all installed packages and compilation work:
 
 	sudo port uninstall installed
 	sudo port reclaim
 	
-This leaves only the MacPorts  installation and configuration on the system.
+This leaves only the MacPorts installation and configuration on the system.
+
+To remove MacPorts and all installed ports, delete also the MacPorts system user and group, and remove
+its core directories via the Terminal. Optionally clean up your shell profile. 
+For details and unusual or non-standard setups, consult the official
+[MacPorts Uninstallation Guide](https://guide.macports.org/chunked/installing.macports.uninstalling.html).
 
 ### CMake
 Use CMake to manage the configuration and build process for lignum-core and 
@@ -84,6 +89,8 @@ simulated trees:
 HDF5 facilitates seamless data analysis for high-level languages like R or Python. 
 Both offer dedicated packages — `rhdf5` and `h5py`, respectively — that implement the 
 HDF5 API for reading, writing, and inspecting data.
+
+See *hdf5* port notes when accessing network mounted file systems.
 
 ### Qt Toolkit
 Simulated trees are saved and read in XML format implemented with the [Qt XML module](https://doc.qt.io/qt-6/qtxml-index.html),
