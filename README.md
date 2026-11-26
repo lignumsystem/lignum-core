@@ -57,14 +57,14 @@ allows time for package compatibility updates.
 
 To remove all installed packages and compilation work:
 
-	sudo port uninstall installed
+	sudo port -fp uninstall installed
 	sudo port reclaim
 	
 This leaves only the MacPorts installation and configuration on the system.
 
-To remove MacPorts and all installed ports, delete also the MacPorts system user and group, and remove
-its core directories via the Terminal. Optionally clean up your shell profile. 
-For details and unusual or non-standard setups, consult the official
+To strip MacPorts package manger from your system completely, delete the MacPorts system user and group
+and remove its core directories via the Terminal. Optionally, clean up `/opt/local/bin` and `/opt/local/sbin`
+from the PATH in your shell profile. For command-line details and unusual or non-standard setups, consult the official
 [MacPorts Uninstallation Guide](https://guide.macports.org/chunked/installing.macports.uninstalling.html).
 
 ### CMake
