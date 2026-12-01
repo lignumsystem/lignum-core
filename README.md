@@ -232,9 +232,10 @@ Remove the old `openldap` archive and reinstall from source:
 
 On recent macOS versions — such as Sequoia, Tahoe, and Golden Gate — Apple tightened security
 around */Library/LaunchDaemons/*. These changes include stricter background item management and
-tighter ownership rules for symbolic links in the `clonefile`  function. Consequently, if MacPorts calls
-`clonefile` to extract symbolic links into */Library/LaunchDaemons/* — or if the directory contains
-restrictive ACL flags or pre-existing files — macOS returns an EPERM ("Operation not permitted") error.
+tighter ownership rules for symbolic links in the system API `clonefile` function. Consequently,
+if MacPorts calls `clonefile` to extract symbolic links into */Library/LaunchDaemons/* — or if
+the directory contains restrictive ACL flags or pre-existing files — macOS returns an EPERM
+("Operation not permitted") error.
 
 #### Failed to build qt5-qtwebengine: command execution failed
 This error can occur because of an incompatibility between modern Apple Clang compilers
