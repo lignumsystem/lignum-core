@@ -52,15 +52,20 @@ Query *notes* or *info* for quick package details, for example:
 
 Each major macOS release requires new macOS-specific MacPorts version and updated packages.
 Fortunately, existing installed ports remain functional and usable during this transition,
-allowing this migration to be made at a more convenient or appropriate time. Indeed, waiting
-allows some time for package compatibility updates.
+allowing this migration to be made at a more convenient or appropriate time. Delaying major update
+allows time for package compatibility updates.
 
 To remove all installed packages and compilation work:
 
-	sudo port uninstall installed
+	sudo port -fp uninstall installed
 	sudo port reclaim
 	
-This leaves only the MacPorts  installation and configuration on the system.
+This leaves only the MacPorts installation and configuration on the system.
+
+To strip MacPorts package manger from your system completely, delete the MacPorts system user and group
+and remove its core directories via the Terminal. Optionally, clean up `/opt/local/bin` and `/opt/local/sbin`
+from the PATH in your shell profile. For command-line details and unusual or non-standard setups, consult the official
+[MacPorts Uninstallation Guide](https://guide.macports.org/chunked/installing.macports.uninstalling.html).
 
 ### CMake
 Use CMake to manage the configuration and build process for lignum-core and 
@@ -84,6 +89,8 @@ simulated trees:
 HDF5 facilitates seamless data analysis for high-level languages like R or Python. 
 Both offer dedicated packages — `rhdf5` and `h5py`, respectively — that implement the 
 HDF5 API for reading, writing, and inspecting data.
+
+See *hdf5* port notes when accessing network mounted file systems.
 
 ### Qt Toolkit
 Simulated trees are saved and read in XML format implemented with the [Qt XML module](https://doc.qt.io/qt-6/qtxml-index.html),
@@ -114,24 +121,6 @@ To install Qt6:
 
 If Qt6 installation fails, try restarting Mac; this clears the `xcrun` cache in Xcode, 
 which may resolve the issue (see [Metal toolchain](https://trac.macports.org/wiki/TahoeProblems#MetaltoolchainisnolongerbundledinXcode)).
-
-#### Failed to build qt5-qtwebengine: command execution failed
-This error can occur because of an incompatibility between modern Apple Clang compilers
-and older Chromium source code embedded inside qt5-qtwebengine. Use an older `clang-17`
-bundled with MacPorts. 
-
-	sudo port install clang-17
-	sudo port clean qt5-qtwebengine
-	sudo port install qt5-qtwebengine
-
-#### Error: Failed to destroot qt6-qtwebengine: xinstall:
-This error occurs because MacPorts' staging system (`xinstall`) attempts to copy compiled files into
-the destination directory (destroot) before the required nested folder path for QtWebEngineCore.framework
-resources has been created. MacPorts does not generate this directory structure automatically.
-
-Solution: create the necessary folder path in the error message manually, for example:
-
-	sudo mkdir -p /opt/local/var/macports/build/qt6-qtwebengine-e1fa6a31/work/destroot/opt/local/libexec/qt6/lib/QtWebEngineCore.framework/Resources/
 
 ### LignumVTK and VTK
 LignumVTK now replaces `LignumWb` for visualization. The [VTK](https://vtk.org) Visualization Toolkit converts 
@@ -165,20 +154,10 @@ To produce Doxygen software documentation use the project Doxyfile:
 	doxygen Doxyfile 2> errors.txt
 	open  DoxygenDoc/html/index.html   #Final documentation
 
-Each project's Doxyfile sets the *DoxygenDoc* directory as the destination for final documents.
+Each project's Doxyfile sets *DoxygenDoc* as the destination directory for final documents.
 
 Doxygen documentations use the built-in LaTeX mathematical environment only. 
 Auxiliary packages such as *amstex* are not used.
-
-#### jxrlib installation fails
-LaTeX installation or ugrade can fail because the CMake configuration for `jxrlib` is
-incompatible with CMake 4. Temporarily downgrade to CMake 3 and reinstall `texlive`:
-
-	sudo port uninstall cmake-devel #CMake 4
-	sudo port install cmake         #CMake 3
-	sudo port install texlive       #Alternatively: sudo port upgrade texlive
-	
-Finally, replace CMake 3 with CMake 4. 
 
 ### LaTeX for academic journals
 The default MacPorts `texlive` package installation is sufficient for writing academic journal articles. 
@@ -233,6 +212,58 @@ See detailed instructions for each use case.
 > In the example the *lignumsystem* virtual environment is in the *~/venv* directory, where
 > the tilde (~) denotes home directory. Centralizing environments this way makes them 
 > easier to locate and manage.
+
+### MacPorts: port installation issues
+
+#### Cannot activate openldap
+Since `openldap` is needed only  as a library dependency for `gnupg2` (and are not running an LDAP server daemon),
+tell MacPorts not to install */Library/LaunchDaemons* symbolic links, then rebuild the `openldap` package from source so that
+`/Library/LaunchDaemons/org.macports.slapd.plist` is excluded from the package.
+
+Add the `startupitem_install no` directive to `/opt/local/etc/macports/macports.conf`:
+
+	echo "startupitem_install no" | sudo tee -a /opt/local/etc/macports/macports.conf
+
+Remove the old `openldap` archive and reinstall from source:
+
+	sudo port clean --all openldap
+	sudo port -f uninstall openldap
+	sudo port -s install openldap  #Install from source
+
+On recent macOS versions — such as Sequoia, Tahoe, and Golden Gate — Apple tightened security
+around */Library/LaunchDaemons/*. These changes include stricter background item management and
+tighter ownership rules for symbolic links in the system API `clonefile` function. Consequently,
+if MacPorts calls `clonefile` to extract symbolic links into */Library/LaunchDaemons/* — or if
+that destination directory contains restrictive ACL flags or pre-existing files — macOS returns an EPERM
+("Operation not permitted") error.
+
+#### Failed to build qt5-qtwebengine: command execution failed
+This error can occur because of an incompatibility between modern Apple Clang compilers
+and older Chromium source code embedded inside qt5-qtwebengine. Use an older `clang-17`
+bundled with MacPorts. 
+
+	sudo port install clang-17
+	sudo port clean qt5-qtwebengine
+	sudo port install qt5-qtwebengine
+
+#### Error: Failed to destroot qt6-qtwebengine: xinstall:
+This error occurs because MacPorts' staging system (`xinstall`) attempts to copy compiled files into
+the destination directory (destroot) before the required nested folder path for QtWebEngineCore.framework
+resources has been created. MacPorts does not generate this directory structure automatically.
+
+Solution: create the necessary folder path in the error message manually, for example:
+
+	sudo mkdir -p /opt/local/var/macports/build/qt6-qtwebengine-e1fa6a31/work/destroot/opt/local/libexec/qt6/lib/QtWebEngineCore.framework/Resources/
+	
+#### jxrlib installation fails
+LaTeX installation or ugrade can fail because the CMake configuration for `jxrlib` is
+incompatible with CMake 4. Temporarily downgrade to CMake 3 and reinstall `texlive`:
+
+	sudo port uninstall cmake-devel #CMake 4
+	sudo port install cmake         #CMake 3
+	sudo port install texlive       #Alternatively: sudo port upgrade texlive
+	
+Finally, replace CMake 3 with CMake 4. 
 
 ### R
 `R` is used in data analysis in the LIGNUM system. Download `R` from [CRAN](https://cran.r-project.org).
