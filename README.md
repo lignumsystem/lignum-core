@@ -220,7 +220,7 @@ Since `openldap` is needed only  as a library dependency for `gnupg2` (and are n
 tell MacPorts not to install */Library/LaunchDaemons* symbolic links, then rebuild the `openldap` package from source so that
 `/Library/LaunchDaemons/org.macports.slapd.plist` is excluded from the package.
 
-Add the `startupitem_install no*` directive to `/opt/local/etc/macports/macports.conf`:
+Add the `startupitem_install no` directive to `/opt/local/etc/macports/macports.conf`:
 
 	echo "startupitem_install no" | sudo tee -a /opt/local/etc/macports/macports.conf
 
