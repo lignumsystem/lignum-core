@@ -52,11 +52,16 @@ entities can be constructed from these basic building blocks.
 A function or method exceeding a single A4 page (about 60 lines) 
 suggests redesign of the implementation.
 
-## 5. The scope of variables should be restricted to minimum
-The principle of information hiding means that if an object is not in the scope
-then it is not possible to change it. If an object has too wide scope it can be 
-changed incompatible ways by unrelated parts of a program. If a global 
-variable is needed enclose it with namespace.
+## 5. Namespaces and information hiding
+It is a standard practice to wrap a project in a namespace. Namespaces organize code
+and prevent naming collisions. Although namespaces are first and foremost a scoping tool,
+they also establish controlled, explicit access to program entities.
+
+The principle of information hiding states that the scope and visiblity of an entity
+should be kept to a minimum. If an entity is not in the scope, external code cannot accidentally
+depend or modify it. Conversly, if a variable has overly broad scope, unrelated parts of a program
+can mutate it in incompatible ways. Global variables should be avoided - or at least enclosed
+within a dedicated namespace.
 
 ## 6. Use exception handling sparingly
 The exception handling mechanism in C++ provides a way to recover from abnormal
