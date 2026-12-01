@@ -234,7 +234,7 @@ On recent macOS versions — such as Sequoia, Tahoe, and Golden Gate — Apple t
 around */Library/LaunchDaemons/*. These changes include stricter background item management and
 tighter ownership rules for symbolic links in the system API `clonefile` function. Consequently,
 if MacPorts calls `clonefile` to extract symbolic links into */Library/LaunchDaemons/* — or if
-the directory contains restrictive ACL flags or pre-existing files — macOS returns an EPERM
+that destination directory contains restrictive ACL flags or pre-existing files — macOS returns an EPERM
 ("Operation not permitted") error.
 
 #### Failed to build qt5-qtwebengine: command execution failed
