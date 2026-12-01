@@ -217,10 +217,10 @@ See detailed instructions for each use case.
 
 #### Cannot activate openldap
 Since `openldap` is needed only  as a library dependency for `gnupg2` (and are not running an LDAP server daemon),
-tell MacPorts not to install /Library/LaunchDaemons symlinks, then rebuild the `openldap` package from source so that
-/Library/LaunchDaemons/org.macports.slapd.plist is excluded from the package.
+tell MacPorts not to install */Library/LaunchDaemons* symbolic links, then rebuild the `openldap` package from source so that
+`/Library/LaunchDaemons/org.macports.slapd.plist` is excluded from the package.
 
-Add the *startupitem_install no* directive to /opt/local/etc/macports/macports.conf:
+Add the *startupitem_install no* directive to `/opt/local/etc/macports/macports.conf`:
 
 	echo "startupitem_install no" | sudo tee -a /opt/local/etc/macports/macports.conf
 
