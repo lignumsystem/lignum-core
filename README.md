@@ -154,7 +154,7 @@ To produce Doxygen software documentation use the project Doxyfile:
 	doxygen Doxyfile 2> errors.txt
 	open  DoxygenDoc/html/index.html   #Final documentation
 
-Each project's Doxyfile sets the *DoxygenDoc* directory as the destination for final documents.
+Each project's Doxyfile sets *DoxygenDoc* as the destination directory for final documents.
 
 Doxygen documentations use the built-in LaTeX mathematical environment only. 
 Auxiliary packages such as *amstex* are not used.
@@ -216,24 +216,25 @@ See detailed instructions for each use case.
 ### MacPorts: port installation issues
 
 #### Cannot activate openldap
-Since `openldap` is needed only  as a library dependency for gnupg2 (and are not running an LDAP server daemon),
-tell MacPorts not to install /Library/LaunchDaemons symlinks, then rebuild `openldap` from source so that
+Since `openldap` is needed only  as a library dependency for `gnupg2` (and are not running an LDAP server daemon),
+tell MacPorts not to install /Library/LaunchDaemons symlinks, then rebuild the `openldap` package from source so that
 /Library/LaunchDaemons/org.macports.slapd.plist is excluded from the package.
 
-1. Add *startupitem_install no* to /opt/local/etc/macports/macports.conf:
+Add the *startupitem_install no* directive to /opt/local/etc/macports/macports.conf:
 
 	echo "startupitem_install no" | sudo tee -a /opt/local/etc/macports/macports.conf
 
-2. Remove the old openldap archive and reinstall from source (-s):
+Remove the old `openldap` archive and reinstall from source:
 
 	sudo port clean --all openldap
 	sudo port -f uninstall openldap
-	sudo port -s install openldap
+	sudo port -s install openldap  #Install from source
 
-On recent macOS versions (such as Sequoia/Tahoe/Golden Gate), Apple tightened security on /Library/LaunchDaemons/ 
-(including background item management and stricter `clonefile()`, i.e. symlink ownership rules). When MacPorts
-tries to ``clonefile()` the extracted symlink into /Library/LaunchDaemons/ &#8212;  or if /Library/LaunchDaemons
-has restrictive flags/ACLs or a pre-existing file &#8212; macOS returns EPERM (not owner). 
+On recent macOS versions — such as Sequoia, Tahoe, and Golden Gate — Apple tightened security
+around */Library/LaunchDaemons/*. These changes include stricter background item management and
+tighter ownership rules for symbolic links in the `clonefile`  function. Consequently, if MacPorts calls
+`clonefile` to extract symbolic links into */Library/LaunchDaemons/* — or if the directory contains
+restrictive ACL flags or pre-existing files — macOS returns an EPERM ("Operation not permitted") error.
 
 #### Failed to build qt5-qtwebengine: command execution failed
 This error can occur because of an incompatibility between modern Apple Clang compilers
