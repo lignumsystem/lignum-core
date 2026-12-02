@@ -216,19 +216,19 @@ See detailed instructions for each use case.
 ### MacPorts: port installation issues
 
 #### Cannot activate openldap
-Since `openldap` is needed only  as a library dependency for `gnupg2` (and are not running an LDAP server daemon),
-tell MacPorts not to install */Library/LaunchDaemons* symbolic links, then rebuild the `openldap` package from source so that
-`/Library/LaunchDaemons/org.macports.slapd.plist` is excluded from the package.
+Since `openldap` is needed only  as a library dependency for `gnupg2` (meaning you do not need to run an LDAP server daemon),
+configure MacPorts not to install */Library/LaunchDaemons* symbolic links. Then rebuild the `openldap` package from source
+to exclude `/Library/LaunchDaemons/org.macports.slapd.plist`.
 
-Add the `startupitem_install no` directive to `/opt/local/etc/macports/macports.conf`:
+First, add the `startupitem_install no` directive to `/opt/local/etc/macports/macports.conf`:
 
 	echo "startupitem_install no" | sudo tee -a /opt/local/etc/macports/macports.conf
 
-Remove the old `openldap` archive and reinstall from source:
+Then remove the old `openldap` archive and reinstall it from source:
 
 	sudo port clean --all openldap
 	sudo port -f uninstall openldap
-	sudo port -s install openldap  #Install from source
+	sudo port -s install  --unrequested openldap  #Install from source as a dependency
 
 On recent macOS versions — such as Sequoia, Tahoe, and Golden Gate — Apple tightened security
 around */Library/LaunchDaemons/*. These changes include stricter background item management and
