@@ -224,7 +224,7 @@ First, add the `startupitem_install no` directive to `/opt/local/etc/macports/ma
 
 	echo "startupitem_install no" | sudo tee -a /opt/local/etc/macports/macports.conf
 
-Then remove the old `openldap` archive and reinstall it from source:
+Then, remove the old `openldap` archive and reinstall it from source:
 
 	sudo port clean --all openldap
 	sudo port -f uninstall openldap
