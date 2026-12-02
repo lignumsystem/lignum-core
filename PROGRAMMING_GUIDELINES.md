@@ -53,7 +53,7 @@ A function or method exceeding a single A4 page (about 60 lines)
 suggests redesign of the implementation.
 
 ## 5. Namespaces and information hiding
-It is a standard practice to wrap a project in a namespace. Namespaces organize code
+It is a standard practice to wrap a project in a namespace to organize code
 and prevent naming collisions. Although namespaces are first and foremost a scoping tool,
 they also establish controlled, explicit access to program entities.
 
