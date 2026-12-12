@@ -149,21 +149,21 @@ typeset mathematical equations and notations:
 The `doxygen` port provides the stable version, whereas the `doxygen-devel` package
 tracks the latest Doxygen development releases.
 
-To produce Doxygen software documentation use the project Doxyfile:
+To produce Doxygen software documentation use the project *Doxyfile*:
 
 	doxygen Doxyfile 2> errors.txt
 	open  DoxygenDoc/html/index.html   #Final documentation
 
-Each project's Doxyfile sets *DoxygenDoc* as the destination directory for final documents.
-
-Doxygen documentations use the built-in LaTeX mathematical environment only. 
+Each project's *Doxyfile* specifies the software configuration and sets *DoxygenDoc* as the destination directory
+for final documents. Doxygen's source code comment blocks use standard LaTeX formula commands only.
 Auxiliary packages such as *amstex* are not used.
 
 >[!TIP]
 >MathJax renders mathematical equations in modern web browsers without requiring users
->to install specific fonts or software. In Doxygen, setting USE_MATHJAX = YES and configuring
+>to install specific fonts or software. In *Doxyfile*, setting USE_MATHJAX = YES and configuring
 >MATHJAX_FORMAT for *chtml* (HTML output, MathJax 4) results in sharp, scalable, and interactive
->equations without needing local LaTeX build tools for static images.
+>equations without needing local LaTeX build tools for static images. Note that an internet connection
+>is required when the web browser loads MathJax on demand from the default CDN[^cdn].
 
 ### LaTeX for academic journals
 The default MacPorts `texlive` package installation is sufficient for writing academic journal articles. 
@@ -368,7 +368,7 @@ Choose the relevant publication, for example:
 Perttunen *et al.* (2001), *Annals of Botany*, https://doi.org/10.1006/anbo.2001.1489<br>
 Sievänen *et al.* (2008), *Functional Plant Biology*, https://doi.org/10.1071/FP08077<br>
 
-
+[^cdn]: CDN: Content Delivery Network.
 
 
 
