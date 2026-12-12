@@ -138,7 +138,7 @@ Install from [ParaView](https://www.paraview.org) home page.
 
 ### Doxygen and LaTeX
 Documentation of the lignum-core and the LIGNUM system applications 
-is done with Doxygen documentation blocks in the software. LaTeX is used to 
+is generated with Doxygen documentation blocks in the software. LaTeX is used to 
 typeset mathematical equations and notations:
 
 	sudo port install doxygen +qt5     #doxygen with Qt5 dependency
@@ -147,7 +147,8 @@ typeset mathematical equations and notations:
 	sudo port install texlive [+full]  #LaTeX [full] installation 
 
 The `doxygen` port provides the stable version, whereas the `doxygen-devel` package
-tracks the latest Doxygen development releases.
+tracks the latest Doxygen development releases. Use `doxywizard` to edit
+configuration files (called *Doxyfiles*). 
 
 To produce Doxygen software documentation use the project *Doxyfile*:
 
