@@ -159,11 +159,11 @@ for final documents. Doxygen's source code comment blocks use standard LaTeX for
 Auxiliary packages such as *amstex* are not used.
 
 >[!TIP]
->MathJax renders mathematical equations in modern web browsers without requiring users
->to install specific fonts or software. In *Doxyfile*, setting USE_MATHJAX = YES and configuring
->MATHJAX_FORMAT for *chtml* (HTML output, MathJax 4) results in sharp, scalable, and interactive
->equations without needing local LaTeX build tools for static images. Note that an internet connection
->is required when the web browser loads MathJax on demand from the default CDN[^cdn].
+>MathJax renders mathematical equations in modern web browsers without requiring users to install specific fonts or software.
+
+In *Doxyfile*, setting USE_MATHJAX = YES and configuring MATHJAX_FORMAT for *chtml* (HTML output, MathJax 4) results in sharp,
+scalable, and interactive equations without needing local LaTeX build tools for static images. Note that an internet connection
+is required when the web browser loads MathJax on demand from the default CDN[^cdn].
 
 ### LaTeX for academic journals
 The default MacPorts `texlive` package installation is sufficient for writing academic journal articles. 
