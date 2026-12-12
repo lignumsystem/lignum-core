@@ -43,7 +43,10 @@ use the `port` command line interface in Terminal for package management.
 To list available ports for a specific program or library use the following template,
 for example list all Python versions supported:
 
-	 port search --name --line --regex '^python\d*$'
+	 port search --name --line --regex '^python[a-zA-Z0-9]*$'
+
+The regular expression reads: *from the beginning of the line, python followed by zero or more
+alphanumeric characters until the end of line*.
 	 
 Query *notes* or *info* for quick package details, for example:
 
