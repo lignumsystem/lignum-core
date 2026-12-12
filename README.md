@@ -159,6 +159,12 @@ Each project's Doxyfile sets *DoxygenDoc* as the destination directory for final
 Doxygen documentations use the built-in LaTeX mathematical environment only. 
 Auxiliary packages such as *amstex* are not used.
 
+>[!TIP]
+>MathJax renders mathematical equations in modern web browsers without requiring users
+>to install specific fonts or software. In Doxygen, setting USE_MATHJAX = YES and configuring
+>MATHJAX_FORMAT for *chtml* (HTML output, MathJax 4) results in sharp, scalable, and interactive
+>equations without needing local LaTeX build tools for static images.
+
 ### LaTeX for academic journals
 The default MacPorts `texlive` package installation is sufficient for writing academic journal articles. 
 Upgrading to the *+full* variant consumes an additional 8+ GB of disk space for packages
