@@ -274,6 +274,18 @@ incompatible with CMake 4. Temporarily downgrade to CMake 3 and reinstall `texli
 	
 Finally, replace CMake 3 with CMake 4. 
 
+#### doxygen +qt5 variant installation fails
+The installation of *doxygen* and *doxygen-devel* ports may fail with *+qt5* variant
+due to configuration issues in the Portfile. Temporarily hide */opt/local/include/iconv.h*
+(MacPort version) during the build:
+
+	sudo mv /opt/local/include/iconv.h /opt/local/include/iconv.h.bak
+	sudo port install doxygen-devel +qt5
+	sudo mv /opt/local/include/iconv.h.bak /opt/local/include/iconv.h
+
+This allows the compiler include the system *iconv.h* and link to the compatible
+macOS 27 SDK's *libiconv* library.
+
 ### R
 `R` is used in data analysis in the LIGNUM system. Download `R` from [CRAN](https://cran.r-project.org).
 `RStudio` is a popular choice to replace the built-in `R GUI`. Download `RStudio` from 
