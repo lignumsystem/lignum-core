@@ -173,7 +173,8 @@ for final documents. To produce Doxygen software documentation:
 
 In *Doxyfile*, setting USE_MATHJAX = YES and configuring MATHJAX_FORMAT for *chtml* (HTML output, MathJax 4)
 results in sharp, scalable, and interactive equations without needing local LaTeX build tools for static images.
-By default, web browsers load MathJax on demand from a public CDN, which requires an active internet connection[^jax].
+By default, web browsers load MathJax on demand from a public [CDN](https://en.wikipedia.org/wiki/Content_delivery_network),
+which requires an active internet connection[^jax].
 
 ### LaTeX for academic journals
 The default MacPorts `texlive` package installation is sufficient for writing academic journal articles. 
@@ -392,8 +393,7 @@ Sievänen *et al.* (2008), *Functional Plant Biology*, https://doi.org/10.1071/F
 [^port]: MacPorts maintains software projects as distinct *ports*, and a specific release of a port is a *port version*.
 	For example, each major Python release has its own port (such as `python314`), with increasing version and revision
 	numbers over time due to ongoing maintenance.
-[^jax]: CDN: Content Delivery Network [(Wikipedia)](https://en.wikipedia.org/wiki/Content_delivery_network).
-	MathJax can be hosted locally.
+[^jax]: MathJax can be hosted locally.
 
 
 
