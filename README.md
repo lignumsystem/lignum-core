@@ -53,7 +53,7 @@ template to list all supported (Python) port versions. The flags are:
 + *--line*: Format the output to a single line for each matching port.
 + *--regex*: Interpret the search term as a regular expression.
    
-The regular expression reads: *from the beginning of the line (^), *python* followed by zero or more
+The regular expression reads: *from the beginning of the line (^), the word *python* followed by zero or more
 alphanumeric characters ([a-zA-Z0-9]\*) until the end of line ($)*.
 	 
 Query *notes* or *info* for quick package details, for example:
