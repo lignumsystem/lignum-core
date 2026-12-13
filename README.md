@@ -315,7 +315,7 @@ build system. The CMake build process consists of four phases:
 + Create a build directory: This keeps the source tree clean.
 + Generate the build system: CMake inspects the CMakeLists.txt files.
 + Compile the project: Create binaries and libraries.
-+ Install the project (optional): Copy binaries and libraries to install locations.
++ Install the project: Copy binaries and libraries to install locations.
 
 CMake offers hundreds of built-in variables and functions while supporting custom definitions 
 for complete build system tailoring. It also integrates popular software packages, making it easy
