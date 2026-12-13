@@ -46,7 +46,7 @@ To find available ports matching a keyword, use *search*:
 	port search --name --line --regex '^python[a-zA-Z0-9]*$'
 	
 By default, `port search` scans both port names and descriptions (which merely mention *python*),
-often returning a lot of unrelated information. The latter example serves as a useful reusable
+often returning a lot of unrelated information. The latter example serves as a useful, reusable
 template to list all supported (Python) ports[^port]. The flags are:
 
 + *--name*: Limit the search strictly to port names.
@@ -393,7 +393,7 @@ Sievänen *et al.* (2008), *Functional Plant Biology*, https://doi.org/10.1071/F
 [^port]: MacPorts maintains software projects as distinct *ports*, and a specific release of a port is a *port version*.
 	For example, each major Python release has its own port (such as `python314`), with increasing version and revision
 	numbers over time due to ongoing maintenance.
-[^cdn]: CDN: Content Delivery Network.
+[^cdn]: CDN: Content Delivery Network [(Wikipedia)](https://en.wikipedia.org/wiki/Content_delivery_network).
 
 
 
