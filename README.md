@@ -47,7 +47,7 @@ To find available ports matching a keyword, use *search*:
 	
 By default, `port search` scans both port names and descriptions (which merely mention *python*),
 often returning a lot of unrelated information. The latter example serves as a useful reusable
-template to list all supported (Python) port versions. The flags are:
+template to list all supported (Python) ports[^port]. The flags are:
 
 + *--name*: Limit the search strictly to port names.
 + *--line*: Format the output to a single line for each matching port.
@@ -390,7 +390,9 @@ Choose the relevant publication, for example:
 
 Perttunen *et al.* (2001), *Annals of Botany*, https://doi.org/10.1006/anbo.2001.1489<br>
 Sievänen *et al.* (2008), *Functional Plant Biology*, https://doi.org/10.1071/FP08077<br>
-
+[^port]: MacPorts maintains software projects as distinct *ports*, and a specific release of a port is a *port version*.
+	For example, each major Python release has its own port (such as `python314`), with increasing version and revision
+	numbers over time due to ongoing maintenance.
 [^cdn]: CDN: Content Delivery Network.
 
 
