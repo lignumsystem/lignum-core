@@ -286,7 +286,7 @@ due to configuration issues in the Portfile. Temporarily hide */opt/local/includ
 This allows the compiler include the system *iconv.h* and link to the compatible
 macOS 27 SDK's *libiconv* library.
 
-### R
+### R and RStudio
 `R` is used in data analysis in the LIGNUM system. Download `R` from [CRAN](https://cran.r-project.org).
 `RStudio` is a popular choice to replace the built-in `R GUI`. Download `RStudio` from 
 [Posit](https://posit.co/products/open-source/rstudio/).
