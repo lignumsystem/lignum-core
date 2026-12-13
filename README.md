@@ -149,32 +149,31 @@ Install from [ParaView](https://www.paraview.org) home page.
 
 ### Doxygen and LaTeX
 Documentation of the lignum-core and the LIGNUM system applications is generated
-with Doxygen comment blocks in the software. LaTeX is used to typeset mathematical
-equations and notations. To install necessary ports:
+with Doxygen comment blocks in the software. To install necessary ports:
 
 	sudo port install doxygen +qt5     #doxygen with Qt5 dependency
 	sudo port install doxygen-launcher #doxygen and doxywizard GUI
 	sudo port install graphviz         #Graphviz and dot for Doxygen figures
 	sudo port install texlive [+full]  #LaTeX [full] installation 
 
-The `doxygen` port provides the stable version, whereas the `doxygen-devel` package
-tracks the latest Doxygen development releases. Use `doxywizard` to edit
-configuration files called *Doxyfiles*. Each project's software configuration is specified
-in *Doxyfile* and *DoxygenDoc* should be set as the destination directory for final documents.
-To produce Doxygen software documentation use the project *Doxyfile*:
+The ´doxygen`port provides the stable version, whereas the `doxygen-devel` package
+tracks the latest Doxygen development releases. LaTeX is used to typeset mathematical equations
+and notations with standard LaTeX formula commands. Auxiliary packages such as *amsmath*
+or *amstex* are not used.
+
+Use `doxywizard` to edit Doxygen configuration files called *Doxyfiles*. Each project's software
+configuration is specified in *Doxyfile* and *DoxygenDoc* should be set as the destination directory
+for final documents. To produce Doxygen software documentation:
 
 	doxygen Doxyfile 2> errors.txt
 	open  DoxygenDoc/html/index.html   #Final documentation
 
-Doxygen comment blocks in the LIGNUM system source code use standard LaTeX formula commands only.
-Auxiliary packages such as *amsmath* or *amstex* are not used.
-
 >[!TIP]
 >MathJax renders mathematical equations in modern web browsers without requiring users to install specific fonts or software.
 
-In *Doxyfile*, setting USE_MATHJAX = YES and configuring MATHJAX_FORMAT for *chtml* (HTML output, MathJax 4) results in sharp,
-scalable, and interactive equations without needing local LaTeX build tools for static images. Note that an internet connection
-is required when the web browser loads MathJax on demand from the default CDN[^cdn].
+In *Doxyfile*, setting USE_MATHJAX = YES and configuring MATHJAX_FORMAT for *chtml* (HTML output, MathJax 4)
+results in sharp, scalable, and interactive equations without needing local LaTeX build tools for static images.
+By default, web browsers load MathJax on demand from a public CDN, which requires an active internet connection[^jax].
 
 ### LaTeX for academic journals
 The default MacPorts `texlive` package installation is sufficient for writing academic journal articles. 
@@ -393,7 +392,8 @@ Sievänen *et al.* (2008), *Functional Plant Biology*, https://doi.org/10.1071/F
 [^port]: MacPorts maintains software projects as distinct *ports*, and a specific release of a port is a *port version*.
 	For example, each major Python release has its own port (such as `python314`), with increasing version and revision
 	numbers over time due to ongoing maintenance.
-[^cdn]: CDN: Content Delivery Network [(Wikipedia)](https://en.wikipedia.org/wiki/Content_delivery_network).
+[^jax]: CDN: Content Delivery Network [(Wikipedia)](https://en.wikipedia.org/wiki/Content_delivery_network).
+	MathJax can be hosted locally.
 
 
 
