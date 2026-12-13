@@ -40,11 +40,21 @@ Xcode is a mandatory dependency for the MacPorts system.
 Install MacPorts from [MacPorts](https://www.macports.org) website. Once installed
 use the `port` command line interface in Terminal for package management.
 
-To list available ports for a specific program or library use the following template,
-for example list all Python versions supported:
+To find available ports matching a keyword, use *search*:
+
+	port search python
+
+By default, `port search` scans both port names and descriptions (which merely mention *python*),
+often returning a lot of unrelated information. To list specific available ports the following template
+can be useful, for example list all Python versions supported:
 
 	 port search --name --line --regex '^python[a-zA-Z0-9]*$'
 
+The flags are:
++ *--name*: Limit the search strictly to port names.
++ *--line*: Format the output to a single line for each matching port.
++ *--regex*: Interpret the search term as regular expression.
+   
 The regular expression reads: *from the beginning of the line (^), python followed by zero or more
 alphanumeric characters ([a-zA-Z0-9]\*) until the end of line ($)*.
 	 
