@@ -43,19 +43,17 @@ use the `port` command line interface in Terminal for package management.
 To find available ports matching a keyword, use *search*:
 
 	port search python
-
+	port search --name --line --regex '^python[a-zA-Z0-9]*$'
+	
 By default, `port search` scans both port names and descriptions (which merely mention *python*),
-often returning a lot of unrelated information. To list specific available ports the following template
-can be useful, for example list all Python versions supported:
+often returning a lot of unrelated information. The latter example serves as a useful reusable
+template to list all supported (Python) port versions. The flags are:
 
-	 port search --name --line --regex '^python[a-zA-Z0-9]*$'
-
-The flags are:
 + *--name*: Limit the search strictly to port names.
 + *--line*: Format the output to a single line for each matching port.
-+ *--regex*: Interpret the search term as regular expression.
++ *--regex*: Interpret the search term as a regular expression.
    
-The regular expression reads: *from the beginning of the line (^), python followed by zero or more
+The regular expression reads: *from the beginning of the line (^), *python* followed by zero or more
 alphanumeric characters ([a-zA-Z0-9]\*) until the end of line ($)*.
 	 
 Query *notes* or *info* for quick package details, for example:
