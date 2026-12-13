@@ -277,7 +277,7 @@ Finally, replace CMake 3 with CMake 4.
 #### doxygen +qt5 variant installation fails
 The installation of *doxygen* and *doxygen-devel* ports may fail with *+qt5* variant
 due to configuration issues in the Portfile. Temporarily hide */opt/local/include/iconv.h*
-(MacPort version) during the build:
+(MacPorts version) during the build:
 
 	sudo mv /opt/local/include/iconv.h /opt/local/include/iconv.h.bak
 	sudo port install doxygen-devel +qt5
