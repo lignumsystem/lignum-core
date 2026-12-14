@@ -156,14 +156,16 @@ with Doxygen comment blocks in the software. To install necessary ports:
 	sudo port install graphviz         #Graphviz and dot for Doxygen figures
 	sudo port install texlive [+full]  #LaTeX [full] installation 
 
-The ´doxygen`port provides the stable version, whereas the `doxygen-devel` package
+The `doxygen` port provides the stable version, whereas the `doxygen-devel` package
 tracks the latest Doxygen development releases. LaTeX is used to typeset mathematical equations
 and notations with standard LaTeX formula commands. Auxiliary packages such as *amsmath*
 or *amstex* are not used.
 
-Use `doxywizard` to edit Doxygen configuration files called *Doxyfiles*. Each project's software
-configuration is specified in *Doxyfile* and *DoxygenDoc* should be set as the destination directory
-for final documents. To produce Doxygen software documentation:
+Use `doxywizard` to edit Doxygen configuration files called *Doxyfiles*. Each project specifies
+its settings - including the software configuration - in its own *Doxyfile*. By convention
+in the LIGNUM system applications, set *DoxygenDoc* as the destination directory for generated documentation.
+
+To produce Doxygen software documentation:
 
 	doxygen Doxyfile 2> errors.txt
 	open  DoxygenDoc/html/index.html   #Final documentation
@@ -176,10 +178,10 @@ results in sharp, scalable, and interactive equations without needing local LaTe
 By default, web browsers load MathJax on demand from a public [CDN](https://en.wikipedia.org/wiki/Content_delivery_network),
 which requires an active internet connection[^jax].
 
-### LaTeX for academic journals
-The default MacPorts `texlive` package installation is sufficient for writing academic journal articles. 
-Upgrading to the *+full* variant consumes an additional 8+ GB of disk space for packages
-rarely needed. Furthermore, the *+full* variant introduces a complex dependency tree that can force
+#### LaTeX for the LIGNUM system and academic journals
+The default MacPorts `texlive` package installation is sufficient for the LIGNUM system and writing
+academic journal articles. Upgrading to the *+full* variant consumes an additional 8+ GB of disk space
+for packages rarely needed. Furthermore, the *+full* variant introduces a complex dependency tree that can force
 hours of local source file compilation. These builds are  prone to errors, particularly following
 the launch of a major macOS version when package compatibility is still being updated.
 
