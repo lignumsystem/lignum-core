@@ -22,10 +22,9 @@ superseded by LignumVTK.
 The LIGNUM system is developed for macOS, with Ubuntu Linux used to verify software portability.
 
 ## Install required software
-The LIGNUM system and its applications require third-party software, which is 
-freely available from the respective developer websites or software package managers. 
-The installation examples are for macOS and the package manager is 
-[MacPorts](https://www.macports.org). 
+The LIGNUM system and its applications require third-party software, which is freely available
+from the respective developer websites or software package managers. The command-line examples are
+for macOS and the package manager is [MacPorts](https://www.macports.org). 
 
 ### Xcode
 Xcode is the integrated development environment (IDE) for macOS
