@@ -147,8 +147,12 @@ Install from [ParaView](https://www.paraview.org) home page.
 > Choose the right processor architecture for macOS: Intel or Apple Silicon.
 
 ### Doxygen and LaTeX
-Documentation of the lignum-core and the LIGNUM system applications is generated
-with Doxygen comment blocks in the software. To install necessary ports:
+Documentation of the *lignum-core* and the LIGNUM system applications is generated
+with Doxygen comment blocks in the software. LaTeX is used to typeset mathematical equations
+and notations with standard LaTeX formula commands. Auxiliary packages such as *amsmath*
+or *amstex* are not used.
+
+To install necessary ports:
 
 	sudo port install doxygen +qt5     #doxygen with Qt5 dependency
 	sudo port install doxygen-launcher #doxygen and doxywizard GUI
@@ -156,9 +160,7 @@ with Doxygen comment blocks in the software. To install necessary ports:
 	sudo port install texlive [+full]  #LaTeX [full] installation 
 
 The `doxygen` port provides the stable version, whereas the `doxygen-devel` package
-tracks the latest Doxygen development releases. LaTeX is used to typeset mathematical equations
-and notations with standard LaTeX formula commands. Auxiliary packages such as *amsmath*
-or *amstex* are not used.
+tracks the latest Doxygen development releases. 
 
 Use `doxywizard` to edit Doxygen configuration files called *Doxyfiles*. Each project specifies
 its settings - including the software configuration - in its own *Doxyfile*. By convention
